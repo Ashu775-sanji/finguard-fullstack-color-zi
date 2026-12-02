@@ -26,8 +26,8 @@ api.interceptors.response.use(
 
 export function apiError(error:unknown,fallback='Something went wrong. Please try again.'){
   const e=error as AxiosError<{detail?:string|{msg?:string}[]}>;
-  if(e.code==='ECONNABORTED')return 'The service is taking longer than expected. Render may be waking up—please try again.';
-  if(!e.response)return 'FinGuard could not reach the API. Check your connection and try again.';
+  if(e.code==='ECONNABORTED')return 'The service is taking longer than expected. The backend may be starting up—please wait a moment and try again.';
+  if(!e.response)return 'FinGuard could not reach the API. Make sure the backend server is running (uvicorn on port 8000) and try again.';
   if(e.response.status===429)return 'Too many requests. Please wait a moment and try again.';
   if(e.response.status>=500)return 'The FinGuard service is temporarily unavailable. Please try again shortly.';
   const detail=e.response.data?.detail;
